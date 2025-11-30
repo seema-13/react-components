@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>React Components Practice</title>
+
+  <!-- React CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    header, footer {
+      background: #333;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      width: 90%;
+      margin: auto;
+      padding: 20px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      width: 260px;
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid #ddd;
+    }
+    .btn {
+      padding: 10px 15px;
+      background: royalblue;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 7px 0;
+      border-radius: 6px;
+      border: 1px solid #aaa;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+
+    /* ---------------------------
+       1. Header Component
+    ---------------------------- */
+    const Header = ({ title }) => (
+      <header>
+        <h1>{title}</h1>
+      </header>
+    );
+
+    /* ---------------------------
+       2. Footer Component
+    ---------------------------- */
+    const Footer = ({ text }) => (
+      <footer>
+        <p>{text}</p>
+      </footer>
+    );
+
+    /* ---------------------------
+       3. Reusable Button Component
+    ---------------------------- */
+    const Button = ({ label, onClick }) => (
+      <button className="btn" onClick={onClick}>{label}</button>
+    );
+
+    /* ---------------------------
+       4. Card Component
+    ---------------------------- */
+    const Card = ({ title, description }) => (
+      <div className="card">
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </div>
+    );
+
+    /* ---------------------------
+       5. Form Component
+    ---------------------------- */
+    const Form = ({ onAddCard }) => {
+      const [title, setTitle] = React.useState("");
+      const [description, setDescription] = React.useState("");
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (title && description) {
+          onAddCard(title, description);
+          setTitle("");
+          setDescription("");
+        }
+      };
+
+      return (
+        <form onSubmit={handleSubmit}>
+          <input 
+            type="text" 
+            placeholder="Card Title" 
+            value={title} 
+            onChange={(e) => setTitle(e.target.value)} 
+          />
+
+          <input 
+            type="text" 
+            placeholder="Card Description"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+          />
+
+          <Button label="Add Card" />
+        </form>
+      );
+    };
+
+    /* ---------------------------
+       MAIN APP COMPONENT
+    ---------------------------- */
+    const App = () => {
+      const [cards, setCards] = React.useState([
+        { title: "React Components", description: "Learning reusable UI blocks" },
+        { title: "State & Props", description: "Dynamic rendering practice" }
+      ]);
+
+      const addCard = (title, description) => {
+        setCards([...cards, { title, description }]);
+      };
+
+      return (
+        <div>
+          <Header title="React Components Practice" />
+
+          <div className="container">
+            <h2>My Cards</h2>
+
+            <div className="cards">
+              {cards.map((c, i) => (
+                <Card key={i} title={c.title} description={c.description} />
+              ))}
+            </div>
+
+            <h2>Add New Card</h2>
+            <Form onAddCard={addCard} />
+          </div>
+
+          <Footer text="© 2025 React Project • Built by Seema" />
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
